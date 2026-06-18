@@ -1,0 +1,35 @@
+#ifndef BIBLIOTHEQUE_H
+#define BIBLIOTHEQUE_H
+#include <string>
+#include <vector>
+#include "document.h"
+#include "membre.h"
+
+using namespace std;
+
+class Bibliotheque {
+private:
+    string nom;
+    vector<Document*> documents;
+    vector<Membre> membres;
+
+public:
+    Bibliotheque(string nom);
+
+    ~Bibliotheque();
+
+    void ajouterDocument(Document* doc);
+    void ajouterMembre(const Membre& m);
+
+    Document* rechercherDocument(int id);
+    Membre* rechercherMembre(int id);
+
+    void emprunter(int idMembre, int idDoc);
+    void retourner(int idMembre, int idDoc);
+
+    void afficherCatalogue() const;
+    void afficherMembres() const;
+    void afficherStatistiques() const;
+};
+
+#endif
